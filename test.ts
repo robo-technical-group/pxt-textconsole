@@ -88,3 +88,16 @@ controller.B.onEvent(ControllerButtonEvent.Pressed, () => {
 })
 
 createSprite()
+
+/* Fifth test: Query color and character at specific location on the screen. */
+KeyboardInput.onKeyPressed((key: browserEvents.Key) => {
+    switch (key) {
+        case browserEvents.Key.LeftControl:
+            let row: number = game.askForNumber("Enter row (0-" + (TextConsole.getRows() - 1) + "):")
+            let col: number = game.askForNumber("Enter column (0-" + (TextConsole.getCols() - 1) + "):")
+            let char: string = TextConsole.getCharAtLocation(col, row)
+            let color: number = TextConsole.getColorAtLocation(col, row)
+            game.showLongText("Character at (" + row + ", " + col + ") is '" + char + "' with color " + color, DialogLayout.Bottom)
+            break
+    }
+})

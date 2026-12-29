@@ -104,12 +104,40 @@ namespace TextConsole {
         enabled = true
     }
 
+    export function getColorAtLocation(col: number, row: number): number {
+        if (col < 0 || col >= width || row < 0 || row >= height) {
+            return 0
+        }
+        let offset: number = (row * width + col) * formatLength
+        let d: number = b.getNumber(format, offset)
+        return d >>> (formatLength * 8 - 4)
+    }
+
+    export function getCharAtLocation(col: number, row: number): string {
+        if (col < 0 || col >= width || row < 0 || row >= height) {
+            return ""
+        }
+        let offset: number = (row * width + col) * formatLength
+        let d: number = b.getNumber(format, offset)
+        let shifts: number = 32 - formatLength * 8 + 4
+        let charCode: number = (d << shifts) >>> shifts
+        return String.fromCharCode(charCode)
+    }
+
     export function getCols(): number {
         return width
     }
 
     export function getRows(): number {
         return height
+    }
+
+    export function getCursorCol(): number {
+        return cursorCol
+    }
+
+    export function getCursorRow(): number {
+        return cursorRow
     }
 
     export function init(
