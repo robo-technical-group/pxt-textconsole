@@ -64,5 +64,27 @@ controller.B.onEvent(ControllerButtonEvent.Pressed, () => {
 
 */
 
-/* Third test: Verify simplified enable / disable functionality. */
-TextConsole.enable(null, NumberFormat.UInt16LE, CursorStyle.Block)
+/* Third test: Verify simplified enable functionality. */
+// TextConsole.enable(null, NumberFormat.UInt16LE, CursorStyle.Block)
+
+/* Fourth test: Test enable / disable functionality */
+let mySprite: Sprite = null
+
+function createSprite(): void {
+    mySprite = sprites.create(sprites.duck.duck3, SpriteKind.Player)
+    mySprite.setPosition(80, 60)
+    mySprite.setVelocity(50, 50)
+    mySprite.setBounceOnWall(true)
+}
+
+controller.A.onEvent(ControllerButtonEvent.Pressed, () => {
+    sprites.destroyAllSpritesOfKind(SpriteKind.Player)
+    TextConsole.enable(null, NumberFormat.UInt16LE, CursorStyle.Block, false)
+})
+
+controller.B.onEvent(ControllerButtonEvent.Pressed, () => {
+    TextConsole.disable()
+    createSprite()
+})
+
+createSprite()
