@@ -9,6 +9,7 @@
         "main.ts",
         "README.md",
         "assets.json",
+        "enums.ts",
         "textconsole.ts"
     ],
     "testFiles": [
