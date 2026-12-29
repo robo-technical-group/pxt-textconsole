@@ -1,5 +1,6 @@
 {
     "name": "Text Console",
+    "version": "1.0.0",
     "dependencies": {
         "device": "*",
         "KeyboardInput": "github:robo-technical-group/pxt-keyboard#v2.0.2"
