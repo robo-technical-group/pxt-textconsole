@@ -5,6 +5,7 @@ namespace TextConsole {
     let cursorCol: number = 0
     let cursorRow: number = 0
     let cursorStyle: CursorStyle = CursorStyle.None
+    let enabled: boolean = false
     let f: image.Font = null
     let fgColor: number = 1
     let format: NumberFormat = -1
@@ -37,6 +38,11 @@ namespace TextConsole {
     export function deleteCharacterAtCursor(): void {
         let offset: number = (cursorRow * width + cursorCol) * formatLength
         b.setNumber(format, offset, 0)
+    }
+
+    export function disable(): void {
+        KeyboardInput.disableKeyboard()
+        enabled = false
     }
 
     export function draw(i: Image): void {
@@ -84,6 +90,20 @@ namespace TextConsole {
         }
     }
 
+    export function enable(
+        font: image.Font | null = null,
+        numberFormat: NumberFormat | null = null,
+        cursor: CursorStyle | null = null,
+        clearBuffer: boolean = true
+    ): void {
+        init(font, numberFormat, clearBuffer)
+        if (cursor != null) {
+            cursorStyle = cursor
+        }
+        KeyboardInput.enableKeyboard()
+        enabled = true
+    }
+
     export function getCols(): number {
         return width
     }
@@ -94,15 +114,18 @@ namespace TextConsole {
 
     export function init(
         font: image.Font | null = null,
-        numberFormat: NumberFormat | null = null
+        numberFormat: NumberFormat | null = null,
+        clearBuffer: boolean = true
     ): void {
         if (numberFormat == null) {
-            format = NumberFormat.UInt32LE
+            if (format === -1) {
+                format = NumberFormat.UInt32LE
+            }
         } else {
             format = numberFormat
         }
         formatLength = Buffer.sizeOfNumberFormat(format)
-        setFont(font)
+        setFont(font, clearBuffer)
     }
 
     export function moveCursor(col: number, row: number): void {
@@ -200,7 +223,7 @@ namespace TextConsole {
         fgColor = color
     }
 
-    export function setFont(font: image.Font | null = null) {
+    export function setFont(font: image.Font | null = null, clearBuffer: boolean = true): void {
         if (font == null) {
             f = image.font8
         } else {
@@ -208,10 +231,45 @@ namespace TextConsole {
         }
         width = Math.idiv(screen.width, f.charWidth)
         height = Math.idiv(screen.height, f.charHeight)
-        clear()
+        if (clearBuffer || b == null) {
+            clear()
+        }
     }
 
     export function setScroll(scrollEnabled: boolean): void {
         scroll = scrollEnabled
     }
+
+    /* Game loop functions */
+
+    game.onPaint(() => {
+        if (enabled) {
+            draw(screen)
+        }
+    })
+    
+    KeyboardInput.onKeyPressed((key: browserEvents.Key) => {
+        if (!enabled) {
+            return
+        }
+        switch (key) {
+            case browserEvents.Key.Backspace:
+                TextConsole.backspaceCharacterAtCursor()
+                break
+            
+            case browserEvents.Key.Delete:
+                TextConsole.deleteCharacterAtCursor()
+                break
+            
+            case browserEvents.Key.Enter:
+                TextConsole.moveCursorToNextLine()
+                break
+        }
+    })
+
+    KeyboardInput.onCharTyped((chars: string) => {
+        if (enabled) {
+            TextConsole.setCharsAtCursor(chars, 1)
+        }
+    })
 }

@@ -1,5 +1,6 @@
 /* First test: Random characters on the screen */
 /*
+
 const CHARS: string = "`1234567890-=qwertyuiop[]\\asdfghjkl;'zxcvbnm,./~!@#$%^&*()_+QWERTYUIOP{}|ASDFGHJKL:\"ZXCVBNM<>?"
 TextConsole.init(image.font8, NumberFormat.UInt16LE)
 TextConsole.setChars("The quick brown fox", 0, 0)
@@ -21,7 +22,6 @@ game.onUpdateInterval(1000, () => {
 /* Second test: Echo typed text to the screen with cursor */
 
 /*
-*/
 
 TextConsole.init(image.font8, NumberFormat.UInt16LE)
 info.setLife(TextConsole.getCols())
@@ -62,3 +62,7 @@ controller.B.onEvent(ControllerButtonEvent.Pressed, () => {
     TextConsole.clear()
 })
 
+*/
+
+/* Third test: Verify simplified enable / disable functionality. */
+TextConsole.enable(null, NumberFormat.UInt16LE, CursorStyle.Block)
