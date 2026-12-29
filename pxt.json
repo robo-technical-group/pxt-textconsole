@@ -1,7 +1,8 @@
 {
-    "name": "textconsole",
+    "name": "Text Console",
     "dependencies": {
-        "device": "*"
+        "device": "*",
+        "KeyboardInput": "github:robo-technical-group/pxt-keyboard#v2.0.2"
     },
     "files": [
         "main.blocks",
@@ -19,5 +20,5 @@
     "supportedTargets": [
         "arcade"
     ],
-    "preferredEditor": "blocksprj"
+    "preferredEditor": "tsprj"
 }
