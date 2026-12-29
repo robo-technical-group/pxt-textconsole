@@ -124,3 +124,6 @@ KeyboardInput.onKeyPressed((key: browserEvents.Key) => {
 */
 const TEST_STRING: string = "This is a test string with a newline\nand a tab\tcharacter."
 let testDisplayed: boolean = false
+
+/* Seventh test: Verify support for non-printable characters. */
+TextConsole.setNonPrintableCharacters("`")

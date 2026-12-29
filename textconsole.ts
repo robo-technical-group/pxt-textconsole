@@ -13,6 +13,7 @@ namespace TextConsole {
     let formatLength: number = 0
     let height: number = 0
     let nextBlinkTime: number = CURSOR_BLINK_INTERVAL
+    let noPrint: string = ""
     let scroll: boolean = false
     let showCursor: boolean = true
     let width: number = 0
@@ -280,6 +281,10 @@ namespace TextConsole {
         }
     }
 
+    export function setNonPrintableCharacters(chars: string): void {
+        noPrint = chars
+    }
+
     export function setScroll(scrollEnabled: boolean): void {
         scroll = scrollEnabled
     }
@@ -312,7 +317,7 @@ namespace TextConsole {
     })
 
     KeyboardInput.onCharTyped((chars: string) => {
-        if (enabled) {
+        if (enabled && noPrint.indexOf(chars) === -1) {
             TextConsole.setCharsAtCursor(chars, 1)
         }
     })
