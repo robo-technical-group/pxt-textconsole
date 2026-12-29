@@ -22,13 +22,13 @@ game.onUpdateInterval(1000, () => {
 /* Second test: Echo typed text to the screen with cursor */
 
 /*
-
 TextConsole.init(image.font8, NumberFormat.UInt16LE)
 info.setLife(TextConsole.getCols())
 info.setScore(TextConsole.getRows())
 TextConsole.setCursorStyle(CursorStyle.Block)
 TextConsole.moveCursor(0, 8)
 KeyboardInput.enableKeyboard()
+TextConsole.setScroll(true)
 
 game.onPaint(() => {
     TextConsole.draw(screen)
@@ -61,13 +61,15 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, () => {
 controller.B.onEvent(ControllerButtonEvent.Pressed, () => {
     TextConsole.clear()
 })
-
 */
 
+
 /* Third test: Verify simplified enable functionality. */
-// TextConsole.enable(null, NumberFormat.UInt16LE, CursorStyle.Block)
+// TextConsole.enable(null, NumberFormat.UInt16LE, CursorStyle.Block, true)
 
 /* Fourth test: Test enable / disable functionality */
+/*
+*/
 let mySprite: Sprite = null
 
 function createSprite(): void {
@@ -77,9 +79,18 @@ function createSprite(): void {
     mySprite.setBounceOnWall(true)
 }
 
+function showTitle(): void {
+    TextConsole.setCharsAtCursor(TEST_STRING, 1, true)
+    TextConsole.moveCursorToNextLine()
+}
+
 controller.A.onEvent(ControllerButtonEvent.Pressed, () => {
     sprites.destroyAllSpritesOfKind(SpriteKind.Player)
-    TextConsole.enable(null, NumberFormat.UInt16LE, CursorStyle.Block, false)
+    TextConsole.enable(null, NumberFormat.UInt16LE, CursorStyle.Block, true, false)
+    if (!testDisplayed) {
+        showTitle()
+        testDisplayed = true
+    }
 })
 
 controller.B.onEvent(ControllerButtonEvent.Pressed, () => {
@@ -90,6 +101,8 @@ controller.B.onEvent(ControllerButtonEvent.Pressed, () => {
 createSprite()
 
 /* Fifth test: Query color and character at specific location on the screen. */
+/*
+*/
 KeyboardInput.onKeyPressed((key: browserEvents.Key) => {
     switch (key) {
         case browserEvents.Key.LeftControl:
@@ -99,5 +112,15 @@ KeyboardInput.onKeyPressed((key: browserEvents.Key) => {
             let color: number = TextConsole.getColorAtLocation(col, row)
             game.showLongText("Character at (" + row + ", " + col + ") is '" + char + "' with color " + color, DialogLayout.Bottom)
             break
+        
+        case browserEvents.Key.Alt:
+            showTitle()
+            break
     }
 })
+
+/* Sixth test: Verify support for newline and tabs. */
+/*
+*/
+const TEST_STRING: string = "This is a test string with a newline\nand a tab\tcharacter."
+let testDisplayed: boolean = false

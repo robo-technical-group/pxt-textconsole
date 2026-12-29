@@ -1,5 +1,6 @@
 namespace TextConsole {
     const CURSOR_BLINK_INTERVAL: number = 500
+    const TAB_WIDTH: number = 8
 
     let b: Buffer = null
     let cursorCol: number = 0
@@ -12,7 +13,7 @@ namespace TextConsole {
     let formatLength: number = 0
     let height: number = 0
     let nextBlinkTime: number = CURSOR_BLINK_INTERVAL
-    let scroll: boolean = true
+    let scroll: boolean = false
     let showCursor: boolean = true
     let width: number = 0
 
@@ -94,11 +95,15 @@ namespace TextConsole {
         font: image.Font | null = null,
         numberFormat: NumberFormat | null = null,
         cursor: CursorStyle | null = null,
+        scrollEnabled: boolean | null = null,
         clearBuffer: boolean = true
     ): void {
         init(font, numberFormat, clearBuffer)
         if (cursor != null) {
             cursorStyle = cursor
+        }
+        if (scrollEnabled != null) {
+            scroll = scrollEnabled
         }
         KeyboardInput.enableKeyboard()
         enabled = true
@@ -186,7 +191,7 @@ namespace TextConsole {
     export function setChars(
         text: string,
         col: number, row: number,
-        color: number = 1,
+        color: number = 99,
         wrap: boolean = false
     ): number {
         if (color == 99) {
@@ -211,6 +216,17 @@ namespace TextConsole {
                 } else {
                     break
                 }
+            }
+            
+            let char: string = text.charAt(i)
+            if (char === '\n') {
+                r++
+                c = 0
+                continue
+            }
+            if (char === '\t') {
+                c += TAB_WIDTH - ((c + 1) % TAB_WIDTH)
+                continue
             }
             let data: number = text.charCodeAt(i)
             data <<= 4
